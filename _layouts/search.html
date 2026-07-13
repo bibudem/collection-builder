@@ -1,26 +1,36 @@
 ---
 # Lunr search page
-layout: page 
+layout: page
 custom-foot: js/lunr-js.html
 ---
 {%- assign fields = site.data.config-search | where: 'index',true | map: 'field' -%}
 <!-- Button trigger modal -->
-<button type="button" class="btn btn-outline-primary float-end" data-bs-toggle="modal" data-bs-target="#operators">Search Options</button>
+<button type="button" class="btn btn-outline-primary float-end" data-bs-toggle="modal"
+    data-bs-target="#operators">Options de recherche</button>
 <!-- Modal -->
 <div class="modal fade" id="operators" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h1 class="modal-title h4" id="modalLabel">Lunr Search Options</h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h1 class="modal-title h4" id="modalLabel">Options de recherche Lunr</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
             </div>
             <div class="modal-body">
-                <p>These advanced options can be added to your query in the search box to refine your results:</p> 
+                <p>Ces options avancées peuvent être ajoutées à votre requête dans la zone de recherche pour affiner les
+                    résultats :</p>
                 <ul>
-                    <li>Search a specific field: use the field name, colon, then your query, e.g. <code>title:foo</code>, <code>date:1911</code>, <code>subject:tree</code>. In this collection you can use {{ fields | join: ", " }}.</li>
-                    <li>Wildcards: add <code>*</code> to match any character(s), e.g. <code>foo*</code>, <code>*oo</code>. This is helpful for using a root to find words with all related endings.</li>
-                    <li>Fuzzy match: add <code>~</code> plus a number at the end of your query to specify a higher level of fuzziness in search, e.g. <code>foo~1</code>. This can help with misspellings.</li>
-                    <li>Boost term: add <code>^</code> plus a number to boost the relevance of a term in your query, e.g. <code>foo^10</code>. This can help reduce clutter of unrelated results if one of your terms is most important.</li>
+                    <li>Rechercher un champ spécifique : utilisez le nom du champ, deux points, puis votre requête, par
+                        ex. <code>title:foo</code>, <code>date:1911</code>, <code>subject:tree</code>. Dans cette
+                        collection, vous pouvez utiliser {{ fields | join: ", " }}.</li>
+                    <li>Caractères de remplacement : ajoutez <code>*</code> pour faire correspondre n'importe quel
+                        caractère(s), par ex. <code>foo*</code>, <code>*oo</code>. Cela est utile pour utiliser une
+                        racine afin de trouver des mots avec toutes les terminaisons associées.</li>
+                    <li>Correspondance approximative : ajoutez <code>~</code> suivi d'un nombre à la fin de votre
+                        requête pour spécifier un niveau de tolérance plus élevé, par ex. <code>foo~1</code>. Cela peut
+                        aider en cas de fautes d'orthographe.</li>
+                    <li>Boost de terme : ajoutez <code>^</code> suivi d'un nombre pour augmenter la pertinence d'un
+                        terme dans votre requête, par ex. <code>foo^10</code>. Cela peut aider à réduire le bruit des
+                        résultats non pertinents si l'un de vos termes est plus important.</li>
                 </ul>
             </div>
         </div>
@@ -32,12 +42,13 @@ custom-foot: js/lunr-js.html
 <div class="mt-3">
     <form role="search" id="lunrSearch" onsubmit="lunr_search(); return false;">
         <div class="input-group input-group-lg">
-            <input aria-label="Search terms" id="searchBox" class="form-control" type="text" placeholder="Enter your search term..." >
+            <input aria-label="Termes de recherche" id="searchBox" class="form-control" type="text"
+                placeholder="Saisissez un terme de recherche...">
             <button class="btn btn-success" type="submit">
-                Search
+                Chercher
             </button>
         </div>
     </form>
-    
+
     <div id="searchResults" class="my-3"></div>
 </div>

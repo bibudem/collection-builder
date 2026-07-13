@@ -1,10 +1,11 @@
 {% comment %}
 
-    Navbar search box.
+Navbar search box.
 
-    Form set up to use the default search page.
+Form set up to use the default search page.
 
 {%- endcomment -%}
-<form role="search" id="nav-search" action="{{ '/search/index.html' | relative_url }}"> 
-    <input id="nav-search-box" class="form-control" type="search" placeholder="Search" aria-label="Search collection items" name="q">
+<form role="search" id="nav-search" action="{{ '/chercher/index.html' | relative_url }}">
+    <input id="nav-search-box" class="form-control" type="search" placeholder="Chercher"
+        aria-label="Chercher dans la collection items" name="q">
 </form>
