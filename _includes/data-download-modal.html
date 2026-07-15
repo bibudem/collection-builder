@@ -1,60 +1,73 @@
 {% comment %}
-    This include creates a modal pop up with data export options.
-    The logic of which formats appear is based on config-nav stubs:
-    if subject.html, map.html, location.html, or timeline.html are present, 
-    corresponding data formats will be available for download.
+This include creates a modal pop up with data export options.
+The logic of which formats appear is based on config-nav stubs:
+if subject.html, map.html, location.html, or timeline.html are present,
+corresponding data formats will be available for download.
 {%- endcomment -%}
 
 {%- assign stubs = site.data.config-nav | map: 'stub' | join: ';' -%}
-<button type="button" class="btn btn-primary btn-lg float-md-end" data-bs-toggle="modal" data-bs-target="#dataModal">Download Data</button>
+<button type="button" class="btn btn-primary btn-lg float-md-end" data-bs-toggle="modal"
+    data-bs-target="#dataModal">Télécharger les données</button>
 <!-- Modal -->
 <div class="modal fade" id="dataModal" tabindex="-1" role="dialog" aria-labelledby="dataModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h1 class="modal-title" id="dataModalLabel">Collection Data</h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h1 class="modal-title" id="dataModalLabel">Données de la collection</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
             </div>
             <div class="modal-body">
 
-                <p>Download this collection's data in a variety of reusable formats.</p>
-                
+                <p>Téléchargez les données de cette collection dans plusieurs formats réutilisables.</p>
+
                 {% if site.data.theme.metadata-export-fields %}
                 <div class="card my-3">
                     <div class="card-body">
-                        <h2 class="card-title h4">Complete Metadata</h2>
-                        <p class="card-text">All metadata fields for all collection items, available as a CSV spreadsheet (usable in Excel, Google Sheets, and similar programs) or JSON file (often used with web applications).</p>
-                        <a href="{{ '/assets/data/metadata.csv' | relative_url }}" class="btn btn-outline-dark" download>Metadata CSV</a>
-                        <a href="{{ '/assets/data/metadata.json' | relative_url }}" class="btn btn-outline-dark" target="_blank">Metadata JSON</a>
+                        <h2 class="card-title h4">Métadonnées complètes</h2>
+                        <p class="card-text">Tous les champs de métadonnées de tous les éléments de la collection,
+                            disponibles sous forme de feuille de calcul CSV (utilisable dans Excel, Google Sheets et
+                            programmes similaires) ou de fichier JSON (souvent utilisé pour les applications web).</p>
+                        <a href="{{ '/assets/data/metadata.csv' | relative_url }}" class="btn btn-outline-dark"
+                            download>CSV des métadonnées</a>
+                        <a href="{{ '/assets/data/metadata.json' | relative_url }}" class="btn btn-outline-dark"
+                            target="_blank">JSON des métadonnées</a>
                     </div>
                 </div>
                 {%- endif -%}
                 {% if site.data.theme.metadata-facets-fields %}
                 <div class="card my-3">
                     <div class="card-body">
-                        <h2 class="card-title h4">Metadata Facets</h2>
-                        <p class="card-text">List of unique values and their count for specific metadata fields, useful for understanding content of the fields.</p>
-                        <a href="{{ '/assets/data/facets.json' | relative_url }}" class="btn btn-outline-dark" target="_blank">Facets JSON</a>
+                        <h2 class="card-title h4">Facettes des métadonnées</h2>
+                        <p class="card-text">Liste des valeurs uniques et de leur nombre pour certains champs de
+                            métadonnées, utile pour comprendre le contenu de ces champs.</p>
+                        <a href="{{ '/assets/data/facets.json' | relative_url }}" class="btn btn-outline-dark"
+                            target="_blank">JSON des facettes</a>
                     </div>
                 </div>
                 {%- endif -%}
                 {% if stubs contains "subject" %}
                 <div class="card my-3">
                     <div class="card-body">
-                        <h2 class="card-title h4">Subject Metadata</h2>
-                        <p class="card-text">Unique values and counts of subject metadata, useful for further analyzing the content of this collection.</p>
-                        <a href="{{ '/assets/data/subjects.csv' | relative_url }}" class="btn btn-outline-dark" download>Subjects CSV</a>
-                        <a href="{{ '/assets/data/subjects.json' | relative_url }}" class="btn btn-outline-dark" target="_blank">Subjects JSON</a>
+                        <h2 class="card-title h4">Métadonnées par sujet</h2>
+                        <p class="card-text">Valeurs uniques et décomptes des métadonnées de sujet, utiles pour analyser
+                            plus en détail le contenu de cette collection.</p>
+                        <a href="{{ '/assets/data/subjects.csv' | relative_url }}" class="btn btn-outline-dark"
+                            download>CSV des sujets</a>
+                        <a href="{{ '/assets/data/subjects.json' | relative_url }}" class="btn btn-outline-dark"
+                            target="_blank">JSON des sujets</a>
                     </div>
                 </div>
                 {% endif %}
                 {% if stubs contains "location" %}
                 <div class="card my-3">
                     <div class="card-body">
-                        <h2 class="card-title h4">Locations</h2>
-                        <p class="card-text">Unique values and counts of location metadata, useful for further visualization and analysis of this collection's place names.</p>
-                        <a href="{{ '/assets/data/locations.csv' | relative_url }}" class="btn btn-outline-dark" download>Locations CSV</a>
-                        <a href="{{ '/assets/data/locations.json' | relative_url }}" class="btn btn-outline-dark" target="_blank">Locations JSON</a>
+                        <h2 class="card-title h4">Lieux</h2>
+                        <p class="card-text">Valeurs uniques et décomptes des métadonnées de lieu, utiles pour une
+                            visualisation et une analyse plus poussées des noms de lieux de cette collection.</p>
+                        <a href="{{ '/assets/data/locations.csv' | relative_url }}" class="btn btn-outline-dark"
+                            download>CSV des lieux</a>
+                        <a href="{{ '/assets/data/locations.json' | relative_url }}" class="btn btn-outline-dark"
+                            target="_blank">JSON des lieux</a>
                     </div>
                 </div>
                 {%- endif -%}
@@ -62,25 +75,33 @@
                 <div class="card my-3">
                     <div class="card-body">
                         <h2 class="card-title h4">GeoJSON</h2>
-                        <p class="card-text">Metadata for all collection items that have geographic coordinates in <a href="https://en.wikipedia.org/wiki/GeoJSON">GeoJSON</a> format, useful for further exploration and analysis of this collection through a geographical lens.</p>
-                        <a href="{{ '/assets/data/geodata.json' | relative_url }}" class="btn btn-outline-dark" target="_blank">Geodata JSON</a>
+                        <p class="card-text">Métadonnées de tous les éléments de la collection dotés de coordonnées
+                            géographiques au format <a href="https://en.wikipedia.org/wiki/GeoJSON">GeoJSON</a>, utiles
+                            pour explorer et analyser cette collection sous un angle géographique.</p>
+                        <a href="{{ '/assets/data/geodata.json' | relative_url }}" class="btn btn-outline-dark"
+                            target="_blank">JSON géographique</a>
                     </div>
                 </div>
                 {%- endif -%}
                 {% if stubs contains "timeline" %}
                 <div class="card my-3">
                     <div class="card-body">
-                        <h2 class="card-title h4">Timeline</h2>
-                        <p class="card-text">A time-focused JSON data export designed for use with <a href="https://timeline.knightlab.com/">TimelineJS</a>.</p>
-                        <a href="{{ '/assets/data/timelinejs.json' | relative_url }}" class="btn btn-outline-dark" target="_blank">TimelineJS JSON</a>
+                        <h2 class="card-title h4">Chronologie</h2>
+                        <p class="card-text">Export JSON centré sur le temps, conçu pour être utilisé avec <a
+                                href="https://timeline.knightlab.com/">TimelineJS</a>.</p>
+                        <a href="{{ '/assets/data/timelinejs.json' | relative_url }}" class="btn btn-outline-dark"
+                            target="_blank">JSON TimelineJS</a>
                     </div>
                 </div>
                 {%- endif -%}
                 <div class="card my-3">
                     <div class="card-body">
-                        <h2 class="card-title h4">Website Source Code</h2>
-                        <p class="card-text">GitHub repository containing source code for this project built with <a href="https://github.com/CollectionBuilder/collectionbuilder-csv">CollectionBuilder-CSV</a>.</p>
-                        <a href="{{ site.source-code | default: 'https://github.com/CollectionBuilder/collectionbuilder-csv' }}" class="btn btn-outline-dark">Source Code</a>
+                        <h2 class="card-title h4">Code source du site</h2>
+                        <p class="card-text">Dépôt GitHub contenant le code source de ce projet, construit avec <a
+                                href="https://github.com/CollectionBuilder/collectionbuilder-csv">CollectionBuilder-CSV</a>.
+                        </p>
+                        <a href="{{ site.source-code | default: 'https://github.com/CollectionBuilder/collectionbuilder-csv' }}"
+                            class="btn btn-outline-dark">Code source</a>
                     </div>
                 </div>
 

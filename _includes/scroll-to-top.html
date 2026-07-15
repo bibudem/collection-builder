@@ -2,15 +2,15 @@
     // When the user scrolls down from the top of the document, show the button
     window.onscroll = function () {
         if (document.body.scrollTop > 500 || document.documentElement.scrollTop > 500) {
-            document.getElementById("scroll-to-top").style.display = "block";
+            document.getElementById("scroll-to-top").style.display = "block"
         } else {
-            document.getElementById("scroll-to-top").style.display = "none";
+            document.getElementById("scroll-to-top").style.display = "none"
         }
     }
 </script>
-<a href="#maincontent" id="scroll-to-top" class="btn btn-link" title="Back to Top">
-    <span class="visually-hidden">Back to top</span>
-    <svg class="bi icon-sprite" role="img" aria-label="Up Arrow">
-        <use href="{{ '/assets/css/cb-icons.svg' | relative_url }}#icon-back-to-top"/>
+<a href="#maincontent" id="scroll-to-top" class="btn btn-link" title="Retour en haut">
+    <span class="visually-hidden">Retour en haut</span>
+    <svg class="bi icon-sprite" role="img" aria-label="Flèche vers le haut">
+        <use href="{{ '/assets/css/cb-icons.svg' | relative_url }}#icon-back-to-top" />
     </svg>
 </a>
