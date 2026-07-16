@@ -1,11 +1,10 @@
 {% comment %}
 
-Adds html audio element with source listed in object_location.
-Provides a fallback to download the file.
+    Adds html audio element with source listed in object_location.
+    Provides a fallback to download the file.
 
 {%- endcomment -%}
 <audio controls class="w-100">
     <source src="{{ page.object_location | relative_url }}">
-    Votre navigateur ne prend pas en charge l'élément audio. Veuillez <a
-        href="{{ page.object_location | relative_url }}">télécharger le fichier audio</a>.
+    Your browser does not support the audio element. Please <a href="{{ page.object_location | relative_url }}">download the audio file</a>.
 </audio>
